@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <record id="jixiao_biaozhun_view_tree" model="ir.ui.view">
+            <field name="name">考核标准表</field>
+            <field name="model">jixiao.kaohebioazhun</field>
+            <field name="arch" type="xml">
+                <list string="考核标准表列表">
+                    <field name="name"/>
+                    <field name="fenlei"/>
+                    <field name="department"/>
+                    <field name="score"/>
+                </list>
+            </field>
+        </record>
+
+
+        <record id="jixiao_jixiao_view_tree" model="ir.ui.view">
+            <field name="name">绩效考核数据列表</field>
+            <field name="model">jixiao.jixiao</field>
+            <field name="arch" type="xml">
+                <list string="绩效考核数据列表">
+                    <field name="name"/>
+                    <field name="bei_department"/>
+                    <field name="kao_department"/>
+                    <field name="kaohebiaozhun"/>
+                    <field name="score"/>
+                    <field name="date"/>
+                    <field name="description"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="jixiao_jixiao_action" model="ir.actions.act_window">
+            <field name="name">绩效考核数据窗口</field>
+            <field name="res_model">jixiao.jixiao</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <record id="jixiao_biaozhun_action" model="ir.actions.act_window">
+            <field name="name">考核标准窗口</field>
+            <field name="res_model">jixiao.kaohebioazhun</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <menuitem id="jixiao_jixiao_menu" name="绩效考核" sequence="3"/>
+
+        <menuitem id="jixiao_biaozhun_erji_menu" name="考核标准" parent="jixiao_jixiao_menu" action="jixiao_biaozhun_action" sequence="1"/>
+        <menuitem id="jixiao_jixiao_erji_menu" name="绩效考核数据" parent="jixiao_jixiao_menu" action="jixiao_jixiao_action" sequence="2"/>
+    </data>
+</odoo>
